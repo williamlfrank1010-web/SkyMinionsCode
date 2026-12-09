@@ -30,7 +30,7 @@
     GABAGOOL_THE_FISH: { name: 'Gabagool the Fish', manualOnly: true },
     INFERNO_FUEL_BLOCK: { name: 'Inferno Fuel Block' },
     CHILI_PEPPER: { name: 'Chili Pepper', npc: 5000 },
-    GABAGOOL_DISTILLATE: { name: 'GABAGOOL_DISTILLATE' },
+    GABAGOOL_DISTILLATE: { name: 'GABAGOOL DISTILLATE' },
     'INK_SACK:3': { name: 'Cocoa Beans' },
     'INK_SACK:4': { name: 'Lapis Lazuli' },
     'INK_SACK:2': { name: 'Cactus Green' },
