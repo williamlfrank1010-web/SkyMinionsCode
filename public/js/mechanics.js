@@ -28,7 +28,7 @@
   // Only items with special handling are listed. Everything else is a plain Bazaar product id.
   const ITEMS = {
     GABAGOOL_THE_FISH: { name: 'Gabagool the Fish', manualOnly: true },
-    INFERNO_FUEL_BLOCK: { name: 'Inferno Fuel Block', bitsItem: true },
+    INFERNO_FUEL_BLOCK: { name: 'Inferno Fuel Block' },
     CHILI_PEPPER: { name: 'Chili Pepper', npc: 5000 },
     GABAGOOL_DISTILLATE: { name: 'GABAGOOL_DISTILLATE' },
     'INK_SACK:3': { name: 'Cocoa Beans' },
