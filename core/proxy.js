@@ -93,14 +93,39 @@ async function mojang(name) {
   const hit = getCached(key, TTL.mojang);
   if (hit) return reply(200, hit.body);
   try {
-  const r = await fetchJson('https://api.minecraftservices.com/minecraft/profile/lookup/name/' + encodeURIComponent(name));
-    if (r.status === 404 || r.status === 204) {
-      return reply(404, { error: 'no_such_player', message: 'No Minecraft account named "' + name + '".' });
-    }
-    if (r.status !== 200 || !r.data) {
-      return reply(502, { error: 'mojang_error', message: 'Mojang lookup failed (HTTP ' + r.status + ').' });
-    }
-    const body = JSON.stringify({ uuid: r.data.id, name: r.data.name });
+ const r = await fetchJson('https://mcprofiles.me/api/player/' + encodeURIComponent(name));
+
+if (r.status === 404 || (r.data && r.data.kind === 'notFound')) {
+  return reply(404, {
+    error: 'no_such_player',
+    message: 'No Minecraft account named "' + name + '".'
+  });
+}
+
+if (r.status === 429) {
+  return reply(429, {
+    error: 'rate_limited',
+    message: 'Minecraft profile lookup rate limit reached. Please wait and try again.'
+  });
+}
+
+if (
+  r.status !== 200 ||
+  !r.data ||
+  !r.data.data ||
+  !r.data.data.uuid ||
+  !r.data.data.username
+) {
+  return reply(502, {
+    error: 'profile_lookup_failed',
+    message: 'Alternative Minecraft profile lookup failed (HTTP ' + r.status + ').'
+  });
+}
+
+const body = JSON.stringify({
+  uuid: r.data.data.uuid.replace(/-/g, ''),
+  name: r.data.data.username
+});
     putCached(key, body);
     return reply(200, body);
   } catch (e) {
