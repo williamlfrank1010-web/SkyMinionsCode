@@ -93,7 +93,7 @@ async function mojang(name) {
   const hit = getCached(key, TTL.mojang);
   if (hit) return reply(200, hit.body);
   try {
-    const r = await fetchJson(URLS.mojang + '/users/profiles/minecraft/' + encodeURIComponent(name));
+  const r = await fetchJson('https://api.minecraftservices.com/minecraft/profile/lookup/name/' + encodeURIComponent(name));
     if (r.status === 404 || r.status === 204) {
       return reply(404, { error: 'no_such_player', message: 'No Minecraft account named "' + name + '".' });
     }
