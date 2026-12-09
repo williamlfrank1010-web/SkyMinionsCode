@@ -44,8 +44,11 @@
         <h3>Hypixel connection</h3>
         <p class="muted">${configured ? 'The API key is set on the server and is never shown in the browser.' : 'No API key is set on the server. Bazaar prices still work. Add the key where the server reads it (see the README).'}</p>
         <div class="form-grid">
-          <label>Minecraft username<input id="hx-name" value="${A.esc(hx.name)}" placeholder="Username"></label>
-          <div class="btn-row end"><button class="btn primary" data-action="hx-lookup" ${configured ? '' : 'disabled'}>Look up profiles</button></div>
+         <label>Minecraft UUID
+  <input id="hx-uuid" value="${A.esc(hx.uuid || '')}" placeholder="069a79f444e94726a5befca90e38aaf5">
+</label>
+<p class="muted small">Enter your Minecraft UUID (32 hexadecimal characters). Hyphens are optional.</p>
+          <div class="btn-row end"><button class="btn primary" data-action="hx-lookup" ${configured ? '' : 'disabled'}>Find SkyBlock profiles</button></div>
         </div>
         ${status ? `<div class="notice ${status.kind}">${A.esc(status.msg)}</div>` : ''}
         ${profs ? `<div class="table-wrap"><table class="table compact"><tbody>${profs}</tbody></table></div>` : ''}
@@ -216,19 +219,40 @@
       if (!confirm('Delete all setups, custom minions and settings in this browser?')) return;
       App().state = Store.defaultState(); App().update();
     },
-    async 'hx-lookup'() {
-      const A = App(), hx = A.state.settings.hypixel;
-      const name = document.getElementById('hx-name').value.trim();
-      if (!name) { status = { kind: 'err', msg: 'Enter a Minecraft username.' }; return A.renderView(); }
-      status = { kind: 'info', msg: 'Looking up ' + name + '...' }; A.renderView();
-      try {
-        const u = await Api.lookupName(name);
-        const r = await Api.loadProfiles(u.uuid);
-        hx.name = u.name; hx.uuid = u.uuid; hx.profiles = r.profiles;
-        status = { kind: 'ok', msg: `Found ${r.profiles.length} SkyBlock profile(s) for ${u.name}.` };
-        Store.save(A.state);
-      } catch (e) { hx.profiles = []; status = { kind: 'err', msg: e.message }; }
-      A.renderView();
-    },
+  async 'hx-lookup'() {
+  const A = App(), hx = A.state.settings.hypixel;
+  const uuidInput = document.getElementById('hx-uuid').value.trim();
+  const uuid = uuidInput.replace(/-/g, '');
+
+  if (!/^[0-9a-fA-F]{32}$/.test(uuid)) {
+    status = {
+      kind: 'err',
+      msg: 'Enter a valid Minecraft UUID (32 hexadecimal characters).'
+    };
+    return A.renderView();
+  }
+
+  status = { kind: 'info', msg: 'Looking up UUID...' };
+  A.renderView();
+
+  try {
+    const r = await Api.loadProfiles(uuid);
+    hx.uuid = uuid;
+    hx.name = uuid;
+    hx.profiles = r.profiles;
+
+    status = {
+      kind: 'ok',
+      msg: `Found ${r.profiles.length} SkyBlock profile(s).`
+    };
+
+    Store.save(A.state);
+  } catch (e) {
+    hx.profiles = [];
+    status = { kind: 'err', msg: e.message };
+  }
+
+  A.renderView();
+},
   });
 })(window);
