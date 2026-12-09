@@ -10,7 +10,7 @@
 const URLS = {
   bazaar: 'https://api.hypixel.net/v2/skyblock/bazaar',
   hypixel: 'https://api.hypixel.net/v2',
-  mojang: 'https://api.mojang.com',
+  mojang: 'https://corsjangapi.b-cdn.net',
 };
 const TTL = { bazaar: 60 * 1000, profiles: 5 * 60 * 1000, mojang: 60 * 60 * 1000 };
 const cache = new Map();
