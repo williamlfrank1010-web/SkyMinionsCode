@@ -241,7 +241,7 @@
     blaze_rod: { name: 'Blaze Rod', dist: 'BLAZE_ROD_DISTILLATE', out: 'BLAZE_ROD', range: [1, 1], avg: 1 },
     nether_wart: { name: 'Nether Wart', dist: 'NETHER_WART_DISTILLATE', out: 'NETHER_STALK', range: [3, 7], avg: 5 },
     glowstone: { name: 'Glowstone', dist: 'GLOWSTONE_DUST_DISTILLATE', out: 'GLOWSTONE_DUST', range: [2, 3], avg: 2.5 },
-    gabagool: { name: 'Gabagool', dist: 'GABAGOOL_DISTILLATE', out: 'CRUDE_GABAGOOL', range: [1, 1], avg: 1 },
+   gabagool: { name: 'Gabagool', dist: 'CRUDE_GABAGOOL_DISTILLATE', out: 'CRUDE_GABAGOOL', range: [1, 1], avg: 1 },
   };
   // Legendary fuel only. Chance per harvest. These are the only chance-based drops in the app.
   const RARE_DROPS = [
