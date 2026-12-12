@@ -1,0 +1,8 @@
+{
+  "name": "skyminions-profile-proxy",
+  "version": "1.0.0",
+  "private": true,
+  "description": "External Node.js proxy for SkyMinions Hypixel profile lookups",
+  "scripts": { "start": "node profile-proxy-server.js" },
+  "engines": { "node": ">=20" }
+}
